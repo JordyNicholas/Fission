@@ -1,0 +1,2854 @@
+
+<!doctype html>
+<html lang="en" class="no-js">
+  <head>
+    
+      <meta charset="utf-8">
+      <meta name="viewport" content="width=device-width,initial-scale=1">
+      
+        <meta name="description" content="A binary analysis toolkit for agents and scripts. Disassemble, decompile, emulate, fuzz and verify ELF, PE and Mach-O binaries through a JSON contract and an MCP server.">
+      
+      
+      
+        <link rel="canonical" href="https://docs.fission-systems.dev/CI_RELEASE_GATES/">
+      
+      
+        <link rel="prev" href="../VERSIONING/">
+      
+      
+        <link rel="next" href="../RELEASE/">
+      
+      
+        
+      
+      
+      <link rel="icon" href="../assets/images/favicon.png">
+      <meta name="generator" content="mkdocs-1.6.1, mkdocs-material-9.7.7">
+    
+    
+      
+        <title>CI and release gates - Fission</title>
+      
+    
+    
+      <link rel="stylesheet" href="../assets/stylesheets/main.ec1eaa64.min.css">
+      
+        
+        <link rel="stylesheet" href="../assets/stylesheets/palette.ab4e12ef.min.css">
+      
+      
+
+
+    
+    
+      
+    
+    
+      
+        
+        
+        <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+        <link rel="stylesheet" href="https://fonts.googleapis.com/css?family=Roboto:300,300i,400,400i,700,700i%7CRoboto+Mono:400,400i,700,700i&display=fallback">
+        <style>:root{--md-text-font:"Roboto";--md-code-font:"Roboto Mono"}</style>
+      
+    
+    
+    <script>__md_scope=new URL("..",location),__md_hash=e=>[...e].reduce(((e,_)=>(e<<5)-e+_.charCodeAt(0)),0),__md_get=(e,_=localStorage,t=__md_scope)=>JSON.parse(_.getItem(t.pathname+"."+e)),__md_set=(e,_,t=localStorage,a=__md_scope)=>{try{t.setItem(a.pathname+"."+e,JSON.stringify(_))}catch(e){}}</script>
+    
+      
+
+    
+    
+  </head>
+  
+  
+    
+    
+      
+    
+    
+    
+    
+    <body dir="ltr" data-md-color-scheme="default" data-md-color-primary="indigo" data-md-color-accent="indigo">
+  
+    
+    <input class="md-toggle" data-md-toggle="drawer" type="checkbox" id="__drawer" autocomplete="off">
+    <input class="md-toggle" data-md-toggle="search" type="checkbox" id="__search" autocomplete="off">
+    <label class="md-overlay" for="__drawer"></label>
+    <div data-md-component="skip">
+      
+        
+        <a href="#ci-and-release-gates" class="md-skip">
+          Skip to content
+        </a>
+      
+    </div>
+    <div data-md-component="announce">
+      
+    </div>
+    
+    
+      
+
+<header class="md-header" data-md-component="header">
+  <nav class="md-header__inner md-grid" aria-label="Header">
+    <a href=".." title="Fission" class="md-header__button md-logo" aria-label="Fission" data-md-component="logo">
+      
+  
+  <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M12 8a3 3 0 0 0 3-3 3 3 0 0 0-3-3 3 3 0 0 0-3 3 3 3 0 0 0 3 3m0 3.54C9.64 9.35 6.5 8 3 8v11c3.5 0 6.64 1.35 9 3.54 2.36-2.19 5.5-3.54 9-3.54V8c-3.5 0-6.64 1.35-9 3.54"/></svg>
+
+    </a>
+    <label class="md-header__button md-icon" for="__drawer">
+      
+      <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M3 6h18v2H3zm0 5h18v2H3zm0 5h18v2H3z"/></svg>
+    </label>
+    <div class="md-header__title" data-md-component="header-title">
+      <div class="md-header__ellipsis">
+        <div class="md-header__topic">
+          <span class="md-ellipsis">
+            Fission
+          </span>
+        </div>
+        <div class="md-header__topic" data-md-component="header-topic">
+          <span class="md-ellipsis">
+            
+              CI and release gates
+            
+          </span>
+        </div>
+      </div>
+    </div>
+    
+      
+        <form class="md-header__option" data-md-component="palette">
+  
+    
+    
+    
+    <input class="md-option" data-md-color-media="(prefers-color-scheme)" data-md-color-scheme="default" data-md-color-primary="indigo" data-md-color-accent="indigo"  aria-label="Switch to light mode"  type="radio" name="__palette" id="__palette_0">
+    
+      <label class="md-header__button md-icon" title="Switch to light mode" for="__palette_1" hidden>
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="m14.3 16-.7-2h-3.2l-.7 2H7.8L11 7h2l3.2 9zM20 8.69V4h-4.69L12 .69 8.69 4H4v4.69L.69 12 4 15.31V20h4.69L12 23.31 15.31 20H20v-4.69L23.31 12zm-9.15 3.96h2.3L12 9z"/></svg>
+      </label>
+    
+  
+    
+    
+    
+    <input class="md-option" data-md-color-media="(prefers-color-scheme: light)" data-md-color-scheme="default" data-md-color-primary="indigo" data-md-color-accent="indigo"  aria-label="Switch to dark mode"  type="radio" name="__palette" id="__palette_1">
+    
+      <label class="md-header__button md-icon" title="Switch to dark mode" for="__palette_2" hidden>
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M12 8a4 4 0 0 0-4 4 4 4 0 0 0 4 4 4 4 0 0 0 4-4 4 4 0 0 0-4-4m0 10a6 6 0 0 1-6-6 6 6 0 0 1 6-6 6 6 0 0 1 6 6 6 6 0 0 1-6 6m8-9.31V4h-4.69L12 .69 8.69 4H4v4.69L.69 12 4 15.31V20h4.69L12 23.31 15.31 20H20v-4.69L23.31 12z"/></svg>
+      </label>
+    
+  
+    
+    
+    
+    <input class="md-option" data-md-color-media="(prefers-color-scheme: dark)" data-md-color-scheme="slate" data-md-color-primary="indigo" data-md-color-accent="indigo"  aria-label="Switch to system preference"  type="radio" name="__palette" id="__palette_2">
+    
+      <label class="md-header__button md-icon" title="Switch to system preference" for="__palette_0" hidden>
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M12 18c-.89 0-1.74-.2-2.5-.55C11.56 16.5 13 14.42 13 12s-1.44-4.5-3.5-5.45C10.26 6.2 11.11 6 12 6a6 6 0 0 1 6 6 6 6 0 0 1-6 6m8-9.31V4h-4.69L12 .69 8.69 4H4v4.69L.69 12 4 15.31V20h4.69L12 23.31 15.31 20H20v-4.69L23.31 12z"/></svg>
+      </label>
+    
+  
+</form>
+      
+    
+    
+      <script>var palette=__md_get("__palette");if(palette&&palette.color){if("(prefers-color-scheme)"===palette.color.media){var media=matchMedia("(prefers-color-scheme: light)"),input=document.querySelector(media.matches?"[data-md-color-media='(prefers-color-scheme: light)']":"[data-md-color-media='(prefers-color-scheme: dark)']");palette.color.media=input.getAttribute("data-md-color-media"),palette.color.scheme=input.getAttribute("data-md-color-scheme"),palette.color.primary=input.getAttribute("data-md-color-primary"),palette.color.accent=input.getAttribute("data-md-color-accent")}for(var[key,value]of Object.entries(palette.color))document.body.setAttribute("data-md-color-"+key,value)}</script>
+    
+    
+    
+      
+      
+        <label class="md-header__button md-icon" for="__search">
+          
+          <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M9.5 3A6.5 6.5 0 0 1 16 9.5c0 1.61-.59 3.09-1.56 4.23l.27.27h.79l5 5-1.5 1.5-5-5v-.79l-.27-.27A6.52 6.52 0 0 1 9.5 16 6.5 6.5 0 0 1 3 9.5 6.5 6.5 0 0 1 9.5 3m0 2C7 5 5 7 5 9.5S7 14 9.5 14 14 12 14 9.5 12 5 9.5 5"/></svg>
+        </label>
+        <div class="md-search" data-md-component="search" role="dialog">
+  <label class="md-search__overlay" for="__search"></label>
+  <div class="md-search__inner" role="search">
+    <form class="md-search__form" name="search">
+      <input type="text" class="md-search__input" name="query" aria-label="Search" placeholder="Search" autocapitalize="off" autocorrect="off" autocomplete="off" spellcheck="false" data-md-component="search-query" required>
+      <label class="md-search__icon md-icon" for="__search">
+        
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M9.5 3A6.5 6.5 0 0 1 16 9.5c0 1.61-.59 3.09-1.56 4.23l.27.27h.79l5 5-1.5 1.5-5-5v-.79l-.27-.27A6.52 6.52 0 0 1 9.5 16 6.5 6.5 0 0 1 3 9.5 6.5 6.5 0 0 1 9.5 3m0 2C7 5 5 7 5 9.5S7 14 9.5 14 14 12 14 9.5 12 5 9.5 5"/></svg>
+        
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M20 11v2H8l5.5 5.5-1.42 1.42L4.16 12l7.92-7.92L13.5 5.5 8 11z"/></svg>
+      </label>
+      <nav class="md-search__options" aria-label="Search">
+        
+        <button type="reset" class="md-search__icon md-icon" title="Clear" aria-label="Clear" tabindex="-1">
+          
+          <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M19 6.41 17.59 5 12 10.59 6.41 5 5 6.41 10.59 12 5 17.59 6.41 19 12 13.41 17.59 19 19 17.59 13.41 12z"/></svg>
+        </button>
+      </nav>
+      
+        <div class="md-search__suggest" data-md-component="search-suggest"></div>
+      
+    </form>
+    <div class="md-search__output">
+      <div class="md-search__scrollwrap" tabindex="0" data-md-scrollfix>
+        <div class="md-search-result" data-md-component="search-result">
+          <div class="md-search-result__meta">
+            Initializing search
+          </div>
+          <ol class="md-search-result__list" role="presentation"></ol>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+      
+    
+    
+      <div class="md-header__source">
+        <a href="https://github.com/fission-systems/Fission" title="Go to repository" class="md-source" data-md-component="source">
+  <div class="md-source__icon md-icon">
+    
+    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 448 512"><!--! Font Awesome Free 7.1.0 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2025 Fonticons, Inc.--><path d="M439.6 236.1 244 40.5c-5.4-5.5-12.8-8.5-20.4-8.5s-15 3-20.4 8.4L162.5 81l51.5 51.5c27.1-9.1 52.7 16.8 43.4 43.7l49.7 49.7c34.2-11.8 61.2 31 35.5 56.7-26.5 26.5-70.2-2.9-56-37.3L240.3 199v121.9c25.3 12.5 22.3 41.8 9.1 55-6.4 6.4-15.2 10.1-24.3 10.1s-17.8-3.6-24.3-10.1c-17.6-17.6-11.1-46.9 11.2-56v-123c-20.8-8.5-24.6-30.7-18.6-45L142.6 101 8.5 235.1C3 240.6 0 247.9 0 255.5s3 15 8.5 20.4l195.6 195.7c5.4 5.4 12.7 8.4 20.4 8.4s15-3 20.4-8.4l194.7-194.7c5.4-5.4 8.4-12.8 8.4-20.4s-3-15-8.4-20.4"/></svg>
+  </div>
+  <div class="md-source__repository">
+    fission-systems/Fission
+  </div>
+</a>
+      </div>
+    
+  </nav>
+  
+</header>
+    
+    <div class="md-container" data-md-component="container">
+      
+      
+        
+          
+            
+<nav class="md-tabs" aria-label="Tabs" data-md-component="tabs">
+  <div class="md-grid">
+    <ul class="md-tabs__list">
+      
+        
+  
+  
+  
+  
+    <li class="md-tabs__item">
+      <a href=".." class="md-tabs__link">
+        
+  
+  
+    
+  
+  Home
+
+      </a>
+    </li>
+  
+
+      
+        
+  
+  
+  
+  
+    <li class="md-tabs__item">
+      <a href="../PROJECT_MAP/" class="md-tabs__link">
+        
+  
+  
+    
+  
+  Project Map
+
+      </a>
+    </li>
+  
+
+      
+        
+  
+  
+  
+  
+    <li class="md-tabs__item">
+      <a href="../CLI/" class="md-tabs__link">
+        
+  
+  
+    
+  
+  CLI Guide
+
+      </a>
+    </li>
+  
+
+      
+        
+  
+  
+  
+  
+    <li class="md-tabs__item">
+      <a href="../architecture/ARCHITECTURE/" class="md-tabs__link">
+        
+  
+  
+    
+  
+  Architecture
+
+      </a>
+    </li>
+  
+
+      
+        
+  
+  
+  
+  
+    
+    
+      <li class="md-tabs__item">
+        <a href="../BENCHMARK_FRESHBENCH/" class="md-tabs__link">
+          
+  
+  
+  Benchmarks
+
+        </a>
+      </li>
+    
+  
+
+      
+        
+  
+  
+  
+  
+    <li class="md-tabs__item">
+      <a href="../EVALUATION/" class="md-tabs__link">
+        
+  
+  
+    
+  
+  Evaluation
+
+      </a>
+    </li>
+  
+
+      
+        
+  
+  
+  
+  
+    <li class="md-tabs__item">
+      <a href="../BREAK_FISSION/" class="md-tabs__link">
+        
+  
+  
+    
+  
+  Break Fission
+
+      </a>
+    </li>
+  
+
+      
+        
+  
+  
+  
+  
+    <li class="md-tabs__item">
+      <a href="../contributing/" class="md-tabs__link">
+        
+  
+  
+    
+  
+  Contributing
+
+      </a>
+    </li>
+  
+
+      
+        
+  
+  
+  
+    
+  
+  
+    
+    
+      <li class="md-tabs__item md-tabs__item--active">
+        <a href="../MALWARE_SAMPLE_POLICY/" class="md-tabs__link">
+          
+  
+  
+  Developer Policies
+
+        </a>
+      </li>
+    
+  
+
+      
+        
+  
+  
+  
+  
+    
+    
+      <li class="md-tabs__item">
+        <a href="../changelog/v1.1.0/" class="md-tabs__link">
+          
+  
+  
+  Release Notes
+
+        </a>
+      </li>
+    
+  
+
+      
+    </ul>
+  </div>
+</nav>
+          
+        
+      
+      <main class="md-main" data-md-component="main">
+        <div class="md-main__inner md-grid">
+          
+            
+              
+              <div class="md-sidebar md-sidebar--primary" data-md-component="sidebar" data-md-type="navigation" >
+                <div class="md-sidebar__scrollwrap">
+                  <div class="md-sidebar__inner">
+                    
+
+
+  
+
+
+<nav class="md-nav md-nav--primary md-nav--lifted" aria-label="Navigation" data-md-level="0">
+  <label class="md-nav__title" for="__drawer">
+    <a href=".." title="Fission" class="md-nav__button md-logo" aria-label="Fission" data-md-component="logo">
+      
+  
+  <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M12 8a3 3 0 0 0 3-3 3 3 0 0 0-3-3 3 3 0 0 0-3 3 3 3 0 0 0 3 3m0 3.54C9.64 9.35 6.5 8 3 8v11c3.5 0 6.64 1.35 9 3.54 2.36-2.19 5.5-3.54 9-3.54V8c-3.5 0-6.64 1.35-9 3.54"/></svg>
+
+    </a>
+    Fission
+  </label>
+  
+    <div class="md-nav__source">
+      <a href="https://github.com/fission-systems/Fission" title="Go to repository" class="md-source" data-md-component="source">
+  <div class="md-source__icon md-icon">
+    
+    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 448 512"><!--! Font Awesome Free 7.1.0 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2025 Fonticons, Inc.--><path d="M439.6 236.1 244 40.5c-5.4-5.5-12.8-8.5-20.4-8.5s-15 3-20.4 8.4L162.5 81l51.5 51.5c27.1-9.1 52.7 16.8 43.4 43.7l49.7 49.7c34.2-11.8 61.2 31 35.5 56.7-26.5 26.5-70.2-2.9-56-37.3L240.3 199v121.9c25.3 12.5 22.3 41.8 9.1 55-6.4 6.4-15.2 10.1-24.3 10.1s-17.8-3.6-24.3-10.1c-17.6-17.6-11.1-46.9 11.2-56v-123c-20.8-8.5-24.6-30.7-18.6-45L142.6 101 8.5 235.1C3 240.6 0 247.9 0 255.5s3 15 8.5 20.4l195.6 195.7c5.4 5.4 12.7 8.4 20.4 8.4s15-3 20.4-8.4l194.7-194.7c5.4-5.4 8.4-12.8 8.4-20.4s-3-15-8.4-20.4"/></svg>
+  </div>
+  <div class="md-source__repository">
+    fission-systems/Fission
+  </div>
+</a>
+    </div>
+  
+  <ul class="md-nav__list" data-md-scrollfix>
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href=".." class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Home
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../PROJECT_MAP/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Project Map
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../CLI/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    CLI Guide
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../architecture/ARCHITECTURE/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Architecture
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    
+    
+    
+    
+      
+      
+        
+      
+    
+    
+    <li class="md-nav__item md-nav__item--nested">
+      
+        
+        
+          
+        
+        <input class="md-nav__toggle md-toggle md-toggle--indeterminate" type="checkbox" id="__nav_5" >
+        
+          
+          <label class="md-nav__link" for="__nav_5" id="__nav_5_label" tabindex="0">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Benchmarks
+  
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_5_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_5">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    Benchmarks
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../BENCHMARK_FRESHBENCH/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    FreshBench
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../QUALITY_METRICS/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Quality metrics
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../EVALUATION/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Evaluation
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../BREAK_FISSION/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Break Fission
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../contributing/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Contributing
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+    
+  
+  
+  
+    
+    
+    
+    
+      
+        
+        
+      
+      
+        
+      
+    
+    
+    <li class="md-nav__item md-nav__item--active md-nav__item--section md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_9" checked>
+        
+          
+          <label class="md-nav__link" for="__nav_9" id="__nav_9_label" tabindex="">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Developer Policies
+  
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_9_label" aria-expanded="true">
+          <label class="md-nav__title" for="__nav_9">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    Developer Policies
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../MALWARE_SAMPLE_POLICY/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Malware Sample Policy
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../VERSIONING/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Versioning
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+    
+  
+  
+  
+    <li class="md-nav__item md-nav__item--active">
+      
+      <input class="md-nav__toggle md-toggle" type="checkbox" id="__toc">
+      
+      
+        
+      
+      
+        <label class="md-nav__link md-nav__link--active" for="__toc">
+          
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    CI and release gates
+  
+
+    
+  </span>
+  
+  
+
+          <span class="md-nav__icon md-icon"></span>
+        </label>
+      
+      <a href="./" class="md-nav__link md-nav__link--active">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    CI and release gates
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+      
+        
+
+<nav class="md-nav md-nav--secondary" aria-label="Table of contents">
+  
+  
+  
+    
+  
+  
+    <label class="md-nav__title" for="__toc">
+      <span class="md-nav__icon md-icon"></span>
+      Table of contents
+    </label>
+    <ul class="md-nav__list" data-md-component="toc" data-md-scrollfix>
+      
+        <li class="md-nav__item">
+  <a href="#pr-and-merge-queue" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        PR and merge queue
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#what-a-required-check-may-depend-on" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        What a required check may depend on
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#checks-on-the-checks" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Checks on the checks
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#parallel-bisect" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Parallel bisect
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#scheduled-runs-report-into-issues" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Scheduled runs report into issues
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="Scheduled runs report into issues">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#sentry-monitors" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Sentry monitors
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#ci-defect-events" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        CI defect events
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#native-differential-sleigh-lift-against-the-cpu" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Native differential (SLEIGH lift against the CPU)
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#decode-differential-sleigh-decoder-against-llvm-mc-and-objdump" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Decode differential (SLEIGH decoder against llvm-mc and objdump)
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#toolchain" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Toolchain
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#toolchain-canary" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Toolchain canary
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#nightly-freshbench" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Nightly FreshBench
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#output-ledger" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Output ledger
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#release-process" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Release process
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="Release process">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#what-the-tag-workflow-refuses" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        What the tag workflow refuses
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#sentry-release-tracking" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Sentry release tracking
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#release-notes" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Release notes
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#resource-bundle-utils-assets" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Resource bundle (utils/) assets
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#related-files" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Related files
+      
+    </span>
+  </a>
+  
+</li>
+      
+    </ul>
+  
+</nav>
+      
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../RELEASE/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Release
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../DISTRIBUTION/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Distribution channels
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    
+    
+    
+    
+      
+      
+        
+      
+    
+    
+    <li class="md-nav__item md-nav__item--nested">
+      
+        
+        
+          
+        
+        <input class="md-nav__toggle md-toggle md-toggle--indeterminate" type="checkbox" id="__nav_10" >
+        
+          
+          <label class="md-nav__link" for="__nav_10" id="__nav_10_label" tabindex="0">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Release Notes
+  
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_10_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_10">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    Release Notes
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../changelog/v1.1.0/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Fission 1.1.0
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../changelog/v1.0.0/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Fission 1.0.0
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../changelog/v0.8.0/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Fission 0.8.0
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../changelog/v0.7.0/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Fission 0.7.0
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../changelog/v0.6.0/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Fission 0.6.0
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../changelog/v0.5.0/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Fission 0.5.0
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../changelog/v0.4.0/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Fission 0.4.0
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../changelog/v0.3.0/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Fission 0.3.0
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../changelog/v0.2.3/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Fission 0.2.3
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../changelog/v0.2.2/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Fission 0.2.2
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../changelog/v0.2.1/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Fission 0.2.1
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../changelog/v0.2.0/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Fission 0.2.0
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../changelog/v0.1.9/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Fission 0.1.9
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../changelog/v0.1.8/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Fission 0.1.8
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../changelog/v0.1.7/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Fission 0.1.7
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../changelog/v0.1.6/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Fission 0.1.6
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../changelog/v0.1.5/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Fission 0.1.5
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../changelog/v0.1.4/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Fission 0.1.4
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../changelog/v0.1.3/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Fission 0.1.3
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../changelog/v0.1.2/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Fission 0.1.2
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+    
+  </ul>
+</nav>
+                  </div>
+                </div>
+              </div>
+            
+            
+              
+              <div class="md-sidebar md-sidebar--secondary" data-md-component="sidebar" data-md-type="toc" >
+                <div class="md-sidebar__scrollwrap">
+                  <div class="md-sidebar__inner">
+                    
+
+<nav class="md-nav md-nav--secondary" aria-label="Table of contents">
+  
+  
+  
+    
+  
+  
+    <label class="md-nav__title" for="__toc">
+      <span class="md-nav__icon md-icon"></span>
+      Table of contents
+    </label>
+    <ul class="md-nav__list" data-md-component="toc" data-md-scrollfix>
+      
+        <li class="md-nav__item">
+  <a href="#pr-and-merge-queue" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        PR and merge queue
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#what-a-required-check-may-depend-on" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        What a required check may depend on
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#checks-on-the-checks" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Checks on the checks
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#parallel-bisect" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Parallel bisect
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#scheduled-runs-report-into-issues" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Scheduled runs report into issues
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="Scheduled runs report into issues">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#sentry-monitors" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Sentry monitors
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#ci-defect-events" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        CI defect events
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#native-differential-sleigh-lift-against-the-cpu" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Native differential (SLEIGH lift against the CPU)
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#decode-differential-sleigh-decoder-against-llvm-mc-and-objdump" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Decode differential (SLEIGH decoder against llvm-mc and objdump)
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#toolchain" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Toolchain
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#toolchain-canary" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Toolchain canary
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#nightly-freshbench" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Nightly FreshBench
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#output-ledger" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Output ledger
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#release-process" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Release process
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="Release process">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#what-the-tag-workflow-refuses" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        What the tag workflow refuses
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#sentry-release-tracking" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Sentry release tracking
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#release-notes" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Release notes
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#resource-bundle-utils-assets" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Resource bundle (utils/) assets
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#related-files" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Related files
+      
+    </span>
+  </a>
+  
+</li>
+      
+    </ul>
+  
+</nav>
+                  </div>
+                </div>
+              </div>
+            
+          
+          
+            <div class="md-content" data-md-component="content">
+              
+              <article class="md-content__inner md-typeset">
+                
+                  
+
+
+  
+  
+
+
+<h1 id="ci-and-release-gates">CI and release gates<a class="headerlink" href="#ci-and-release-gates" title="Permanent link">&para;</a></h1>
+<table>
+<thead>
+<tr>
+<th>Gate</th>
+<th>Trigger</th>
+<th>Required evidence</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Fast Gate</td>
+<td>All PR targets, GitHub merge candidates and pushes to main</td>
+<td>Change plan from event SHAs, with affected Linux tests, CLI smoke and pre-merge lanes when selected</td>
+</tr>
+<tr>
+<td>Heavy</td>
+<td>Nightly or workflow dispatch</td>
+<td>Linux workspace tests, Windows tests and native debugger, macOS build, compile surface and the RustSec advisory check; coverage is advisory</td>
+</tr>
+<tr>
+<td>FreshBench full sweep</td>
+<td>Nightly or workflow dispatch</td>
+<td>One shard per M1 build (48), per-function results, and comparison with a compatible passing main sweep</td>
+</tr>
+<tr>
+<td>Release PR</td>
+<td><code>Prepare Release PR</code> dispatch</td>
+<td>Version bump, drafted notes and the pinned candidate; never tags</td>
+</tr>
+<tr>
+<td>Release E2E and packages</td>
+<td>Intentional release dispatch or SemVer tag push</td>
+<td>L0 and L1 on the exact SHA, which must be the merged Release PR on top of its candidate; release CLI E2E and five unpacked platform packages</td>
+</tr>
+<tr>
+<td>Publish</td>
+<td>Successful release candidate run</td>
+<td>SHA256 manifest and artifact provenance, complete draft release verified before publication</td>
+</tr>
+</tbody>
+</table>
+<h2 id="pr-and-merge-queue">PR and merge queue<a class="headerlink" href="#pr-and-merge-queue" title="Permanent link">&para;</a></h2>
+<p><code>Detect changes</code> and <code>CI Summary</code> are the stable, required check names. Fast Gate
+reads the event's exact base/head SHAs and checks the checked-out commit. For
+stacked PRs the base is the parent branch named in the event. For a merge group
+it is the queue's base and synthetic head. Each main push keeps its own run.
+Superseded updates to the same PR can still cancel older PR runs.</p>
+<p>Changes to CI definitions run actionlint, the CI tool tests, affected Rust tests
+and a CLI smoke run. A change to a lane's own definition also runs that lane:
+editing <code>reusable-premerge.yml</code>, its smoke script, <code>scripts/macos/</code> or the
+checked-in fixtures runs every pre-merge lane, and editing the FreshBench sweep
+(workflow, <code>scripts/ci/freshbench_sweep.py</code> or <code>freshbench_corpus.py</code>, which
+pins the corpus and scorer) runs the nightly workflow on one binary, which fails
+unless decompilation, GED and type scoring all produced data and no tool call
+failed. Enabled nextest suites fail if they discover no tests. An
+enabled lane whose job is skipped, cancelled or failed makes <code>CI Summary</code> fail.</p>
+<p>The native debugger lane exercises Linux, Windows and macOS processes on hosted
+runners. The macOS job enables Developer Tools and signs the test executable.
+Run this job on a real PR before making the merge queue required. The solver
+lane uses a short differential suite with Z3 4.13.4. SLEIGH and interpreter
+changes run the native differential on x86-64 and AArch64 runners, and the
+decode differential against llvm-mc and GNU objdump (both below). Loader changes cover ELF,
+PE and Mach-O fixtures, and decompiler changes add a small checked-in corpus.
+The verify gate runs <code>fission_cli verify --all</code> (concrete, emulator ground
+truth, solver) over the checked-in fixtures in <code>.github/verify-gate/manifest.txt</code>
+on PRs and merge candidates that touch the decompiler, loader, static facts,
+fission-dir, the emulator, the solver or the CLI. It fails on a divergence that
+<code>.github/verify-gate/baseline.txt</code> does not list and on a listed one that no
+longer reproduces (<code>scripts/ci/verify_gate.py</code>), and reports equivalent /
+diverged / inconclusive counts per tier in the job summary. The same set runs
+on PRs and in the merge queue: it takes about 3 minutes, inside the time of the
+Linux test jobs, and the queue re-checks it against the real base. The emulator
+is a sandbox; no fixture is executed on the runner. The Linux fixture smokes and
+the verify gate share one <code>fission_cli</code> per run (<code>release-cli</code>, quick-release
+with overflow checks), whose Rust cache is saved from main only. z3 is installed
+by <code>.github/actions/setup-z3</code> from a cache keyed by version, OS and arch, with
+the archive and binary SHA-256 pinned; it remains a CI-only oracle binary and
+never a Rust dependency.
+For decompiler PRs the report-only base-vs-head job also runs the base and
+head CLIs over the same fixtures and lists per-function category changes
+(<code>verify_gate.py delta</code>), including changes among baselined functions.
+Packaging changes rehearse all five targets on PRs and merge candidates.</p>
+<p>Operator rollout:</p>
+<ol>
+<li>Land the workflow changes with the existing main protection settings.</li>
+<li>Confirm a stacked PR publishes both checks. Confirm a native-debugger PR
+   actually runs the macOS and Windows process tests.</li>
+<li>Configure GitHub's merge queue for <code>main</code> with the existing required check
+   names. Begin with one candidate at a time. Verify the queue reports both
+   checks on its synthetic SHA before requiring it for all merges.</li>
+<li>Set an approval requirement for CI and release policy changes when an
+   independent reviewer is available. (The auto-merge workflow is gone; merges
+   are explicit.)</li>
+</ol>
+<p>Documentation and CLI changes run the marked <a href="../EVALUATION/">evaluation commands</a>
+against the built CLI and validate real JSON responses against the published
+schemas. MkDocs diagnostics are compared with the event base. A newly broken local link
+fails the required check, including on a merge candidate. See the
+<a href="../VERIFY_REPLAY/">fixture replay guide</a> for the separate native comparison job.</p>
+<h2 id="what-a-required-check-may-depend-on">What a required check may depend on<a class="headerlink" href="#what-a-required-check-may-depend-on" title="Permanent link">&para;</a></h2>
+<p><a href="../adr/0016-ci-signal-integrity/">ADR 0016</a> holds the reasoning and the
+measurements. In short: a required check depends only on the change. The
+RustSec advisory database moves on its own schedule, so a PR checks advisories
+when it changes any <code>Cargo.toml</code>, <code>Cargo.lock</code>, <code>deny.toml</code>,
+<code>.cargo/audit.toml</code>, or <code>.cargo/config</code> / <code>.cargo/config.toml</code>. Manual Fast Gate
+dispatches and nightly Heavy also check advisories. The security lane checks
+bans, licenses and sources on Rust or security metadata changes. Every push to
+main runs workspace fmt and clippy.</p>
+<p>The sccache setup fails open, decided before the build
+(<code>.github/actions/setup-sccache/probe.sh</code>). sccache checks its storage when its
+server starts, and a failed check kills the compile that started the server, so
+the setup starts the server the build will use, in the build's environment,
+and compiles one fixed crate through it. Only if that works does it export
+<code>RUSTC_WRAPPER=sccache</code>; otherwise the job builds uncached with a warning. The
+server then lives for the whole job (<code>SCCACHE_IDLE_TIMEOUT=0</code>), so no later
+cargo step repeats the check, and <code>SCCACHE_IGNORE_SERVER_IO_ERROR=1</code> compiles a
+unit locally if the server drops a connection. Once the server is up, storage
+errors are cache misses, not failures. There is no retry of a failed cargo
+step without the wrapper: the step cannot tell an sccache failure from a
+compile error without parsing its output, and a shell-script <code>RUSTC_WRAPPER</code>
+that could do it per <code>rustc</code> call does not run on the Windows runners. The
+<code>sccache outage fallback</code> job in <code>ci.yml</code> points the cache at an unresolvable
+host and requires a green uncached build, and requires that the probed server
+still serves later steps; it runs when the setup or <code>ci.yml</code> changes.</p>
+<h2 id="checks-on-the-checks">Checks on the checks<a class="headerlink" href="#checks-on-the-checks" title="Permanent link">&para;</a></h2>
+<ul>
+<li>Speed: a PR that changes the decompiler, or carries the <code>type:performance</code>
+  label when pushed, counts instructions executed by its base and head CLIs
+  after its Linux tests pass
+  on six fixed FreshBench M1 binaries (valgrind cachegrind; wall time on shared
+  runners is too noisy; no per-function time limit, so the count does not
+  depend on the runner's speed, and the runs go four at a time) and flags +3%
+  in its summary; nightly <code>speed.yml</code>
+  compares main with the last good night and fails at +3%. Dispatch it with
+  <code>accept_baseline</code> to accept a slowdown that is worth it.</li>
+<li>Decompiler changes: a PR that can move output gets an output diff on a
+  fixed FreshBench M1 sample (about 3,000 functions) in its job summary: the
+  <code>freshbench sweep diff</code> of base and head, functions whose text changed first,
+  then scores gained and lost on those. Report-only; open the changed functions
+  before trusting a score.</li>
+<li>
+<p>Nightly: fuzzing of six targets (ELF, PE, Mach-O, COFF, any format, SLEIGH
+  decode) seeded from the loader fixtures; an 8 GiB memory ceiling on the
+  eight largest FreshBench M1 binaries; decompiler determinism. Weekly: mutation
+  testing of lines changed on main, four of 48 rotating slices, report-only.
+  Each reports into a <code>ci-red</code> issue when it fails.</p>
+</li>
+<li>
+<p>Workflows: every third-party action is pinned to a commit SHA (Dependabot
+  updates the pins monthly), inputs reach shell code through <code>env</code>, and no
+  workflow grants <code>actions: write</code>. Any workflow change runs actionlint and
+  zizmor; a high-severity zizmor finding fails Script Checks.</p>
+</li>
+<li>The PR fixture lane compares decompiled text across requests for 1, 4 and 4
+  workers. The nightly <code>determinism.yml</code> requests 1, 4, 4 and 4 workers and
+  checks whole stripped FreshBench M1 binaries in SHA-256 order until 5,000
+  decompiled functions. Both set <code>FISSION_RUST_DECOMP_WORKERS</code> and verify the CLI's
+  reported worker count, capped by the number of functions. Nightly differences
+  are reported in a <code>ci-red</code> issue and are outside the release gate.</li>
+<li>The PR fixture lane and the verify gate run one quick-release CLI built per
+  run with overflow checks and debug assertions on (the macOS loader fixture
+  builds its own the same way).</li>
+</ul>
+<h2 id="parallel-bisect">Parallel bisect<a class="headerlink" href="#parallel-bisect" title="Permanent link">&para;</a></h2>
+<p><code>parallel-bisect.yml</code> names the first main commit between a good and a bad
+one that regressed. Every first-parent commit in the range, up to 48 and sampled
+evenly beyond that, is built and measured at once, so one round answers what a
+sequential bisect needs log2(N) rounds for. When the range was sampled, the
+verdict says so and gives the narrower range to run again.</p>
+<ul>
+<li><strong>output probe:</strong> a FreshBench sweep of one build or slice. A commit is bad when
+  fewer rows have output than on the good commit, or more tool calls fail.</li>
+<li><strong>speed probe:</strong> the cachegrind sample. Each probe also measures the good
+  commit's CLI on its own runner, so the 3% threshold compares like with like.</li>
+</ul>
+<p>The nightly FreshBench sweep runs it when rows lose their output, on the first
+such build, from the baseline sweep's commit. The nightly speed check runs it
+on a 3% rise, from the last good night's commit. Both comment the verdict on
+the run's <code>ci-red</code> issue. It can also be dispatched by hand.</p>
+<h2 id="scheduled-runs-report-into-issues">Scheduled runs report into issues<a class="headerlink" href="#scheduled-runs-report-into-issues" title="Permanent link">&para;</a></h2>
+<p>Heavy, fuzz, determinism, the native and decode differentials, the toolchain canary and the FreshBench sweep end with <code>reusable-report-red.yml</code>. While a
+workflow is red on main there is one open issue titled <code>CI red: &lt;workflow&gt;</code>
+with the <code>ci-red</code> label; each further red run comments with its SHA and run,
+and the first green run closes it. Cancelled runs report nothing. Fuzzing runs
+on its schedule or by manual dispatch, restores its corpus from earlier runs,
+and attaches crash inputs to the run for 30 days.</p>
+<h3 id="sentry-monitors">Sentry monitors<a class="headerlink" href="#sentry-monitors" title="Permanent link">&para;</a></h3>
+<p>Sentry (org <code>fission-systems</code>) watches two things from outside the run. The
+plan has one cron and one uptime monitor seat, and both are in use.</p>
+<ul>
+<li><strong>Cron <code>ci-heavy-nightly</code></strong> (project <code>fission</code>). Scheduled Heavy runs in this
+  repository check in <code>in_progress</code> when they start and <code>ok</code> or <code>error</code> from
+  <code>heavy-summary</code>'s result (anything but success, cancelled included, is
+  <code>error</code>). Manual dispatches never check in. Each check-in carries the
+  monitor config, so Sentry creates and updates the monitor from
+  <code>scripts/ci/sentry_cron_checkin.py</code>: crontab <code>30 2 * * *</code> UTC, max runtime
+  180 minutes, one failure opens an issue and one success resolves it. The
+  check-in margin is 900 minutes because GitHub starts this schedule 5 to 10
+  hours late (43 to 717 minutes over 100 nights); a night with no run alerts
+  at 17:30 UTC. Change the cron in the workflow and the script together (a
+  unit test compares them). The jobs need the <code>SENTRY_DSN</code> repository secret
+  (the <code>fission</code> project's DSN). Without it they skip, and a Sentry failure
+  never changes the run's result.</li>
+<li><strong>Uptime "FreshBench results page"</strong> (project <code>freshbench</code>) requests
+  <code>https://fission-systems.github.io/freshbench/</code> every 5 minutes with a
+  10-second timeout. It was created once through the API and needs no secret.</li>
+</ul>
+<h2 id="ci-defect-events">CI defect events<a class="headerlink" href="#ci-defect-events" title="Permanent link">&para;</a></h2>
+<p>Some red runs are defects someone should fix, not just a red check. CI sends
+those to Sentry (org <code>fission-systems</code>, project <code>fission</code>) as structured
+events, so a defect that comes back night after night is one Sentry issue with
+a count, not a series of comments.
+<code>scripts/ci/sentry_defects.py</code> reads what the jobs already produce. Each
+job uploads its input as a <code>defect-evidence-*</code> artifact, and fuzzing keeps its
+<code>fuzz-crashes-*</code> artifacts. A final report-only job
+(<code>reusable-sentry-defects.yml</code>) turns them into events:</p>
+<table>
+<thead>
+<tr>
+<th>Source</th>
+<th>Event</th>
+<th>Category</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>nextest JUnit (<code>NEXTEST_PROFILE=ci</code>), a test that failed and then passed on nextest's retry</td>
+<td><code>flaky_test</code> (warning)</td>
+<td><code>flaky</code></td>
+</tr>
+<tr>
+<td>nextest JUnit, a test killed by a signal on every attempt</td>
+<td><code>test_failure</code></td>
+<td><code>crash</code></td>
+</tr>
+<tr>
+<td>native differential, a divergence <code>baseline.txt</code> does not list</td>
+<td><code>native_differential_mismatch</code>, one per instruction and field</td>
+<td><code>confirmed_semantic_defect</code> (<code>crash</code> for <code>panic</code>)</td>
+</tr>
+<tr>
+<td>fixture replay witness, a lane that disagrees with the native run</td>
+<td><code>verify_diverged</code></td>
+<td><code>confirmed_semantic_defect</code></td>
+</tr>
+<tr>
+<td>libFuzzer <code>crash-&lt;sha1&gt;</code></td>
+<td><code>fuzz_crash</code>, one per input</td>
+<td><code>crash</code></td>
+</tr>
+<tr>
+<td><code>fission_cli verify</code> JSON on an in-repo fixture, a <code>diverged</code> tier the verify gate's baseline does not list</td>
+<td><code>verify_diverged</code></td>
+<td><code>confirmed_semantic_defect</code></td>
+</tr>
+</tbody>
+</table>
+<p>These are never sent: a test that fails the same way on every attempt (the
+job's status and the <code>ci-red</code> issue already report it), timeouts, libFuzzer
+<code>timeout</code>/<code>oom</code>/<code>leak</code> files, stale baseline entries, instructions Fission
+cannot execute, and <code>suspect</code>, <code>unsupported</code>, <code>harness</code> or <code>inconclusive</code>
+verify results.</p>
+<p>Every tag value comes from a closed set or must match a pattern: <code>kind</code>,
+<code>component</code> (a crate name), <code>arch</code>, <code>stage</code>, <code>invariant</code>, <code>category</code>,
+<code>commit</code> (the run's head SHA), <code>repro_id</code> (<code>fixture:</code>, <code>fuzz:</code> or
+<code>run:&lt;id&gt;/&lt;artifact&gt;</code>) and <code>run_url</code>. The exception value is the fixed text
+<code>&lt;kind&gt; in &lt;component&gt;/&lt;stage&gt;</code>. An event with a value that fails its check is
+dropped, and the reason is listed in the job summary; the value is never
+cleaned up and sent. The reporter only looks at structure (element names,
+closed-set fields, file names). It never reads panic text, disassembly,
+decompiled output, symbol names or input bytes into an event. A test id longer
+than 64 characters is cut to 55 characters plus 8 hex digits of its SHA-256.</p>
+<p>The reporter sends at most 50 events per run and one per fingerprint. Defects
+take the cap before flaky tests. It sends only from <code>push</code>, <code>merge_group</code>,
+<code>workflow_dispatch</code> and <code>schedule</code> runs of this repository on <code>main</code> (a merge
+group must target <code>main</code>), and only when the <code>SENTRY_DSN</code> repository secret is
+set. Pull requests, forks and runs on other branches get a dry run. Every run
+writes a job summary of what was sent, or what would have been. The job has
+only <code>contents: read</code>, runs no build or test code, and is <code>continue-on-error</code>.
+The script itself exits 0. It never changes a run's result.</p>
+<p>Run it locally on downloaded artifacts with <code>--dry-run</code> (set the <code>GITHUB_*</code>
+variables of the run). Its tests are <code>scripts/ci/test_sentry_defects.py</code>, and
+they never touch the network.</p>
+<h2 id="native-differential-sleigh-lift-against-the-cpu">Native differential (SLEIGH lift against the CPU)<a class="headerlink" href="#native-differential-sleigh-lift-against-the-cpu" title="Permanent link">&para;</a></h2>
+<p>Fission lifts from Ghidra's SLEIGH specs, and its emulator and decompiler share
+that lift, so neither Ghidra nor <code>fission_cli verify</code> can see a wrong spec
+(<a href="../adr/0017-ghidra-is-not-an-oracle/">ADR 0017</a>). The native differential
+(<code>crates/fission-emulator/tests/native_differential/</code>) runs single
+instructions on the host CPU and through Fission's lift and p-code
+interpreter from the same random state, and compares every general-purpose
+register, flag, vector register and a 16 KiB scratch buffer.</p>
+<ul>
+<li><strong>Cases.</strong> A curated list per ISA (x86-64: integer ALU and flags, shifts and
+  rotates, MUL/DIV, bit scans, CMOVcc/SETcc, MOVSX/MOVZX, BT<em>, string
+  instructions, SSE/SSE2/SSE4.1 conversions, every ROUND</em> and CMP* immediate,
+  min/max, sqrt, shuffles, unpacks, packs; AArch64: integer and flags,
+  CSEL/CSINC/CCMP, loads, FCVT<em>, FRINT</em>, SCVTF/UCVTF, FMIN/FMAX, basic NEON)
+  from 24 states each, plus 3,000 random byte strings the decoder accepts.
+  Anything that branches, calls into the host, touches state the two sides
+  cannot share (FS/GS bases, x87/MMX, AVX, system registers, SVE) or is
+  privileged is skipped and counted.</li>
+<li><strong>Masks.</strong> Results the architecture manual leaves undefined are masked per
+  instruction, and each mask cites the manual section
+  (<code>target_x86_64.rs</code>, e.g. MUL's SF/ZF/AF/PF, BSF/BSR with a zero source,
+  shift and rotate OF). MXCSR and FPSR exception flags are set, not compared:
+  Fission does not model them.</li>
+<li><strong>Gate.</strong> <code>baseline.txt</code> lists every known divergence with its issue. The
+  test fails on a divergence not listed there and on a listed one that no
+  longer reproduces. Each failure prints a one-line <code>REPRO</code> with the seed,
+  case id, bytes, input state and both results, and the command that reruns
+  only that case.</li>
+<li><strong>Where.</strong> On pull requests and merge candidates that touch
+  <code>crates/fission-sleigh/</code> (including the spec source in <code>specs/</code>),
+  <code>crates/fission-emulator/src/pcode*</code>, <code>interp.rs</code>, <code>block.rs</code>, <code>arch/</code>,
+  the float helpers (<code>float_ops.rs</code>, <code>softfloat.rs</code>), or the test itself, the <code>native-diff</code> pre-merge lane runs it on <code>ubuntu-24.04</code>
+  (x86-64) and <code>ubuntu-24.04-arm</code> (AArch64): about 10 s of test time after the
+  build. <code>native-differential.yml</code> runs it nightly with 128 states and 100,000
+  random cases per ISA and reports into a <code>ci-red</code> issue. The test also runs
+  in every Fast Gate test job that selects <code>fission-emulator</code>, and locally on
+  any x86-64 Linux or AArch64 Linux/macOS host
+  (<code>cargo nextest run -p fission-emulator --test native_differential</code>).</li>
+</ul>
+<p>The PR and nightly runs share the seed, so every PR case is also a nightly case.
+A divergence only the nightly finds gets a curated case before it is added to
+the baseline, so the PR run reproduces every entry.</p>
+<h2 id="decode-differential-sleigh-decoder-against-llvm-mc-and-objdump">Decode differential (SLEIGH decoder against llvm-mc and objdump)<a class="headerlink" href="#decode-differential-sleigh-decoder-against-llvm-mc-and-objdump" title="Permanent link">&para;</a></h2>
+<p>One wrong instruction length derails a whole function, and the decoder comes
+from the same SLEIGH specs as everything else
+(<a href="../adr/0017-ghidra-is-not-an-oracle/">ADR 0017</a>). The decode differential
+(<code>crates/fission-sleigh/tests/integration/decode_differential/</code>) compares
+Fission's decoder (<code>RuntimeSleighFrontend::decode_single_no_pcode</code>, the decode
+behind <code>fission_cli disasm</code> and function discovery) with two implementations
+independent of SLEIGH and of each other: LLVM (<code>llvm-mc --disassemble</code>) and
+GNU binutils (<code>objdump -b binary -D</code>).</p>
+<ul>
+<li><strong>What.</strong> Structure only, never disassembly text: per byte string, whether
+  it starts with a valid instruction, the instruction's length, and a direct
+  branch or call's target. Both oracles agreeing and Fission differing is
+  DIVERGED (<code>accepts</code>, <code>rejects</code>, <code>length</code>, <code>target</code>, or <code>panic</code>); the
+  oracles disagreeing with each other, or one giving no usable answer, is
+  INCONCLUSIVE, counted and printed with an example, never failing.</li>
+<li><strong>ISAs.</strong> x86-64, i386, AArch64, ARMv7 (A32), Thumb (T32 on ARMv7), MIPS32
+  big- and little-endian, RV64GC and PowerPC 64 big-endian. Both oracles
+  support all nine; a future ISA only one of them supports would be
+  inconclusive-only until a second oracle exists. <code>isa.rs</code> maps each to its
+  Fission language, <code>llvm-mc</code> triple and objdump machine.</li>
+<li><strong>Cases.</strong> Every baseline line's witness, directed encodings (branches and
+  calls of every form, invalid encodings) and seeded random byte strings:
+  4,000 per ISA on PRs, 100,000 nightly, same seed.</li>
+<li><strong>Tools.</strong> External programs, never Rust dependencies: the test runs the
+  paths in <code>FISSION_LLVM_MC</code> and <code>FISSION_OBJDUMP</code> and is <code>#[ignore]</code>d.
+  <code>.github/actions/setup-decode-oracles</code> installs Ubuntu 24.04's
+  release-pocket llvm-18 / libllvm18 1:18.1.3-1 and binutils-multiarch
+  2.42-4ubuntu2 from Launchpad, SHA-256 pinned, cached, unpacked rather than
+  installed, and records both <code>--version</code> lines in the job summary. The lanes
+  set <code>FISSION_REQUIRE_TEST_INPUTS=1</code>, so a missing tool fails the run.</li>
+<li><strong>Gate.</strong> <code>baseline.txt</code> has one line per ISA, kind and mnemonic (or
+  family), each with a witness byte string and a reason. Every run decodes the
+  witnesses, so a line that no longer reproduces fails the run whatever the
+  case count, and a fix removes its line. A divergence no line covers fails
+  with a <code>REPRO</code> (seed, case id, bytes, each side's answer) and a ready
+  baseline line.</li>
+<li><strong>Where.</strong> On pull requests and merge candidates that touch
+  <code>crates/fission-sleigh/</code> (spec source and the test included), the action or
+  the nightly workflow, the <code>decode-diff</code> pre-merge lane runs it on
+  <code>ubuntu-24.04</code>. <code>decode-differential.yml</code> runs it nightly at 03:35 UTC (or
+  dispatched with a case count and seed) and reports into a <code>ci-red</code> issue.
+  Locally:
+  <code>FISSION_LLVM_MC=... FISSION_OBJDUMP=... cargo nextest run -p fission-sleigh --test integration --run-ignored only -E 'test(=decode_differential::decoders_agree)' --no-capture</code>
+  (objdump must be a multi-target build).</li>
+</ul>
+<h2 id="toolchain">Toolchain<a class="headerlink" href="#toolchain" title="Permanent link">&para;</a></h2>
+<p>Fission promises no minimum supported Rust version (MSRV); the owner decided
+this on 2026-12-09 (#1178). No manifest declares <code>rust-version</code>, and CI is the only
+toolchain contract: it runs <code>stable</code>. The practical floor is at least Rust 1.88
+(1.89 with the <code>sentry</code> feature), set by let-chains and locked dependencies, and
+nothing checks it. An MSRV check was removed (#1178) because, without a declared
+<code>rust-version</code>, it skipped every checking step (checkout, setup, reading the
+value and the summary still ran) and reported success. To promise an MSRV,
+declare <code>rust-version</code> in the workspace and add a lane that compiles on that
+toolchain and fails when it cannot read the value.</p>
+<h2 id="toolchain-canary">Toolchain canary<a class="headerlink" href="#toolchain-canary" title="Permanent link">&para;</a></h2>
+<p>CI floats on <code>stable</code>, so a new rustc or LLVM reaches main the day it ships.
+<a href="https://github.com/fission-systems/Fission/blob/main/.github/workflows/toolchain-canary.yml"><code>toolchain-canary.yml</code></a>
+runs the next release (<code>beta</code>) every Saturday at 07:20 UTC, about six weeks
+before it becomes stable. Dispatch it with <code>toolchain: nightly</code> to look further
+ahead. It does not pin the main toolchain.</p>
+<p>It runs, on ubuntu-24.04 and with <code>--locked</code>:</p>
+<ul>
+<li><code>cargo build --workspace --all-targets</code> and the workspace <code>cargo nextest run</code>
+  (same exclusions and retry as the Linux test lane);</li>
+<li><code>cargo clippy</code> with the CI lint set, report-only: the warning count goes in
+  the summary and never fails the run, since a new toolchain brings new lints;</li>
+<li>a release <code>fission_cli</code> built with stable and with the canary toolchain, each
+  decompiling five small in-repo fixtures from <code>crates/fission-sleigh/testdata</code>
+  (nothing is executed). The output text of every function is hashed and
+  compared. Each side runs twice and a function that differs between its own
+  two runs is skipped, so only a difference the compiler caused is reported.</li>
+</ul>
+<p>It fails on a build error, a compiler crash (an ICE: "the compiler unexpectedly
+panicked", "internal compiler error", LLVM errors, a rustc signal), a test
+failure, or a function whose decompiled text differs between the two CLIs. A red
+run follows the usual scheduled-run rule: one <code>CI red: Toolchain canary</code> issue
+whose comments name the rustc version. The job summary says which of the four
+failed and lists the differing functions.</p>
+<p>When it is red:</p>
+<ul>
+<li>an ICE, or a decompiled-output difference with no change in our code, is a
+  rustc or LLVM bug: reduce it and file it at <code>rust-lang/rust</code>, and link the
+  issue here;</li>
+<li>a build error, test failure or output difference caused by a stricter check
+  or a behavior change is ours: adapt the code on main before beta ships.
+  Output that changed because the compiler exposed undefined or ordering-
+  dependent behavior is a decompiler bug, not a compiler one.</li>
+</ul>
+<h2 id="nightly-freshbench">Nightly FreshBench<a class="headerlink" href="#nightly-freshbench" title="Permanent link">&para;</a></h2>
+<p>The corpus is FreshBench M1 (<a href="https://huggingface.co/datasets/sjkim1127/freshbench-v2"><code>sjkim1127/freshbench-v2</code></a>,
+revision <code>15b6f2c52c379cf9361f22edaa75886602e5e1ff</code>). Its manifest comes from
+<a href="https://github.com/fission-systems/freshbench">fission-systems/freshbench</a>
+at the commit pinned in <code>scripts/ci/freshbench_corpus.py</code>, checked against the
+published hash. Every downloaded file is checked against the manifest. Each shard
+downloads one build: stripped and unstripped binaries, targets and the project's
+preprocessed sources. Binaries stay non-executable and are only decompiled;
+the grader reads the unstripped copies separately.</p>
+<p>Hugging Face meters anonymous <code>resolve</code> requests per client address (3000 per
+300 s, announced in the <code>RateLimit</code> response header), and a shard reads about
+3,200 files, 88% of them the architecture's preprocessed sources, identical for
+every build of that architecture. One <code>sources</code> job per architecture fetches
+them once and hands them to its shards as an artifact (about 30,000 requests a
+night instead of 153,000). What a shard still downloads waits out a 429 for the
+<code>Retry-After</code> or window reset the server gives, every thread together, for at
+most eight attempts per file. A file that cannot be fetched ends the step with an
+error annotation naming the URL and the status; the shard does not go on to a
+missing <code>meta.json</code>.</p>
+<p>The scorer is <code>freshbench</code> built from the same pinned commit. <code>sweep run</code>
+records the scorer id and refuses to compare runs scored differently. Move
+<code>FRESHBENCH_COMMIT</code>, <code>REVISION</code> and <code>MANIFEST_SHA256</code> together, never alone.
+Every job that scores installs it through <code>.github/actions/freshbench-scorer</code>,
+which caches the install by pinned commit and <code>rustc -vV</code>.</p>
+<p>Each shard starts from the <code>runs/score-cache.jsonl</code> its build left in the
+last sweep of the same branch (an artifact per build and scorer pin, kept 35
+days; not the Actions cache, which evicts it within hours; the smoke starts
+cold). <code>freshbench</code> keys every
+score by all of its inputs, the scorer's source hash included, so a cached
+score is the one the row would get again, and a night scores only the
+outputs that changed. Only a scheduled or dispatched run of
+<code>freshbench-sweep.yml</code> on the same branch and this repository's own code
+supplies the file (<code>score-cache-runs</code>); a pull request, a fork's <code>main</code>
+included, can upload an artifact by that name. The file only grows, by the
+rows re-scored each night, until a new scorer pin starts a new one.
+Shards start longest first (<code>SHARD_MINUTES</code> in
+<code>freshbench_sweep.py</code>, measured job times); a new build starts before them.</p>
+<p><code>scripts/ci/freshbench_sweep.py report</code>:
+- reports each build and the total: rows, perfect count next to distance,
+  scored rows, perfect types, failed tool calls and CPU time;
+- runs <code>sweep diff</code> against the latest passing main sweep's runs;
+- blocks on a missing shard or on a row that had output on that baseline and
+  has none now. Score deltas are observational.</p>
+<p>A complete passing run with a new scorer or corpus establishes the next
+baseline. See <a href="../BENCHMARK_FRESHBENCH/">the benchmark guide</a>.</p>
+<h2 id="output-ledger">Output ledger<a class="headerlink" href="#output-ledger" title="Permanent link">&para;</a></h2>
+<p><code>output-ledger.yml</code> records one entry per main push that changes a
+decompiler input (<code>DECOMPILER_INPUTS</code> in <code>scripts/ci/output_diff.py</code>, the
+same list as the workflow's <code>paths</code>). It is report-only and runs one at a
+time; a newer push replaces a waiting one, so commits can be skipped.</p>
+<p>An entry (<code>scripts/ci/output_ledger.py record</code>) holds:
+- each function's output hash on output_diff.py's fixed FreshBench sample, and
+  that sample's totals;
+- instructions executed on speed_compare.py's sample by that commit's CLI
+  alone, with the runner's CPU model. Counts are comparable only on the same
+  CPU model.</p>
+<table>
+<thead>
+<tr>
+<th>artifact</th>
+<th>kept</th>
+<th>used by</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>output-ledger-&lt;commit&gt;</code> (the entry)</td>
+<td>90 days</td>
+<td><code>output_ledger.py history KEY</code>: the main commits that changed one function's output, read from entries alone; <code>compare OLD NEW</code> for two entries</td>
+</tr>
+<tr>
+<td><code>output-ledger-run-&lt;commit&gt;</code> (the sweep run)</td>
+<td>30 days</td>
+<td>the PR base-vs-head check's base side</td>
+</tr>
+</tbody>
+</table>
+<p>The PR base here is the first parent of the checked-out <code>refs/pull/N/merge</code>
+commit: the base branch tip that merge was built on (<code>scripts/ci/base_sha.py</code>).
+It is not <code>pull_request.base.sha</code>, the PR's merge-base, which is behind main
+whenever main has moved: the head contains main's newer commits, so comparing
+with the merge-base reports main's own drift as the PR's effect (2026-11-30:
+99 changed rows on a PR that was byte-identical on 15 fixtures). The job
+summary names the base, and says whether its sweep was reused or decompiled.</p>
+<p>Base-vs-head takes the run of the newest first-parent commit at or before
+the PR base that changed a decompiler input, because the base decompiles
+exactly as that commit does. It uses the run only when it is clean and has
+the head run's scorer, corpus and function count. Otherwise it decompiles
+the base itself.</p>
+<p>A second job sends each entry's totals to Sentry (<code>scripts/ci/sentry_ledger.py</code>)
+as one <code>output-ledger</code> transaction. Its measurements are the sample's totals
+and <code>instructions</code>; its tags are <code>commit</code> and <code>cpu</code>. To plot them, use Explore
+or a dashboard with <code>transaction:output-ledger</code>, and group <code>instructions</code> by
+<code>cpu</code>. Only those numbers, the commit hash and the CPU model are sent: no
+function key, output hash, decompiled text or binary name. Values that fail
+their pattern are rejected, not cleaned. The job runs only for main pushes
+and dispatches, and never changes the run's result.</p>
+<h2 id="release-process">Release process<a class="headerlink" href="#release-process" title="Permanent link">&para;</a></h2>
+<p>The maintainer reviews and merges one Release PR; the workflows do the rest.</p>
+<ol>
+<li><strong>Prepare.</strong> Actions, <strong>Prepare Release PR</strong>, on main, with <code>version</code>
+   (<code>vX.Y.Z</code>) and optionally <code>ref</code> (default main HEAD):</li>
+</ol>
+<div class="language-bash highlight"><pre><span></span><code><span id="__span-0-1"><a id="__codelineno-0-1" name="__codelineno-0-1" href="#__codelineno-0-1"></a>gh<span class="w"> </span>workflow<span class="w"> </span>run<span class="w"> </span><span class="s2">"Prepare Release PR"</span><span class="w"> </span>--ref<span class="w"> </span>main<span class="w"> </span>-f<span class="w"> </span><span class="nv">version</span><span class="o">=</span>vX.Y.Z
+</span></code></pre></div>
+<p>It bumps every workspace crate, <code>Cargo.lock</code> and the docs nav
+   (<code>scripts/release/bump_version.py</code>), drafts <code>docs/changelog/vX.Y.Z.md</code>
+   from the PRs merged since the previous tag
+   (<code>scripts/release/draft_notes.py</code>), records the candidate SHA in
+   <code>.github/release-candidate.json</code>, and opens <code>release: vX.Y.Z</code> from branch
+   <code>release/vX.Y.Z</code>. Re-running it for the same version updates that branch
+   and PR in place; it never opens a second one, never force-pushes, and keeps
+   the notes' maintainer blocks. <code>dry_run</code> only writes the draft into the run
+   summary. It never tags or publishes. It refuses, dry run included, a
+   version smaller than the PRs since the previous tag allow, naming the PRs
+   that force the bump (<a href="../VERSIONING/#bump-rule">bump rule</a>;
+   <code>python3 scripts/release/draft_notes.py bump</code> prints the minimum).
+2. <strong>Start CI on the PR.</strong> GitHub does not start workflows for a PR or push
+   made with <code>GITHUB_TOKEN</code>, so the required checks do not appear on their
+   own. This repository also has "Allow GitHub Actions to create and approve
+   pull requests" turned off, so GitHub refuses the PR itself; the run then
+   prints a prefilled link, and the maintainer opening the PR from it starts
+   CI like any PR. If that setting is turned on and the workflow opens the PR,
+   <strong>close and reopen it once</strong> (Fast Gate runs on <code>reopened</code>). Do not add a
+   PAT for this.
+3. <strong>Review.</strong> Fill every <code>TODO(release)</code> block in the notes: the
+   full-corpus FreshBench table (no PR carries it) and, if no issue is labelled
+   <code>release:blocker</code> or <code>bug</code> + <code>status:confirmed</code>, the known limitations.
+   Optionally add a hand-written summary for a major release. Label PRs named
+   under "Needs a label" and re-run step 1 if their section matters.
+4. <strong>Merge</strong> through the merge queue. Then wait for the Fast Gate main push
+   run, and dispatch <strong>CI Heavy Validation</strong> on main (or wait for the nightly
+   on that commit).
+5. <strong>Tag.</strong> Dispatch <strong>Release Tag (CI green)</strong> with <code>ref</code> = the Release PR's
+   merge commit. The tag defaults to the one the Release PR recorded.</p>
+<div class="language-bash highlight"><pre><span></span><code><span id="__span-1-1"><a id="__codelineno-1-1" name="__codelineno-1-1" href="#__codelineno-1-1"></a>gh<span class="w"> </span>workflow<span class="w"> </span>run<span class="w"> </span><span class="s2">"Release Tag (CI green)"</span><span class="w"> </span>--ref<span class="w"> </span>main<span class="w"> </span>-f<span class="w"> </span><span class="nv">ref</span><span class="o">=</span>&lt;merge-sha&gt;
+</span></code></pre></div>
+<h3 id="what-the-tag-workflow-refuses">What the tag workflow refuses<a class="headerlink" href="#what-the-tag-workflow-refuses" title="Permanent link">&para;</a></h3>
+<p>Before any build, <code>release-tag.yml</code> checks, at the exact SHA:</p>
+<ul>
+<li>L0 (Fast Gate main push) and L1 (Heavy) passed on it;</li>
+<li><code>.github/release-candidate.json</code> names this tag, so a Release PR exists;</li>
+<li>the SHA is that Release PR's merge commit (head <code>release/vX.Y.Z</code>), not a
+  later main commit;</li>
+<li>the diff from the recorded candidate to the SHA touches only release files
+  (crate manifests, <code>Cargo.lock</code>, <code>mkdocs.yml</code>, <code>docs/changelog/</code>, the
+  candidate record). If main moved before the merge, the notes miss PRs:
+  re-run step 1;</li>
+<li>the notes exist and contain no <code>TODO(release)</code>.</li>
+</ul>
+<p>It then runs release E2E (L2) and stages all five packages before creating
+any tag. A manually pushed SemVer tag enters the same verification path. The
+publish job verifies the staged digests, generates build provenance, creates
+the tag if needed, populates a draft with <code>docs/changelog/vX.Y.Z.md</code> as its
+notes, verifies the draft attachments, and publishes. Retry with the same tag
+and SHA after a failed publication.</p>
+<h3 id="sentry-release-tracking">Sentry release tracking<a class="headerlink" href="#sentry-release-tracking" title="Permanent link">&para;</a></h3>
+<p>After <code>publish</code>, the <code>sentry-release</code> job records the release in Sentry (org
+<code>fission-systems</code>, project <code>fission</code>): <code>releases new</code>, <code>set-commits --auto</code>
+(falling back to <code>--local</code>), <code>finalize</code>, and a <code>production</code> deploy linked to
+the GitHub Release. The name is <code>fission-cli@&lt;version&gt;</code> (the tag without its
+<code>v</code>), which is what the opt-in CLI telemetry reports when <code>SENTRY_RELEASE</code> /
+<code>FISSION_RELEASE</code> are unset. It reads the <code>SENTRY_AUTH_TOKEN</code> repository
+secret (an org token with <code>project:releases</code>); without it the job skips its
+steps and succeeds. It runs only in this repository, only after the release
+is public, and gates nothing. Re-run just this job if Sentry was unavailable.</p>
+<h3 id="release-notes">Release notes<a class="headerlink" href="#release-notes" title="Permanent link">&para;</a></h3>
+<p><code>draft_notes.py</code> is deterministic and uses no AI. A PR is in the range when
+its merge commit is reachable from the candidate and not from the previous
+tag. Sections, in order: Breaking Changes (<code>risk:breaking</code>), Correctness
+Fixes (<code>bug</code>, <code>risk:semantic</code>), Reliability (<code>phase:2-reliability</code>),
+Performance (<code>type:performance</code>), New Capabilities (<code>enhancement</code>), Internal
+(<code>type:refactor</code>), Testing &amp; Infrastructure (<code>type:test</code>, <code>area:ci</code>),
+Documentation (<code>documentation</code>), Other. The first matching label wins; a PR
+with none is classified by its conventional title prefix (<code>fix</code>, <code>perf</code>,
+<code>docs</code>, <code>test</code>/<code>ci</code>, <code>refactor</code>, <code>feat</code>, <code>type!:</code> for breaking). Anything
+else is listed under Other and named in a "Needs a label" line. Bot authors
+and <code>skip-changelog</code> PRs are left out and recorded in a trailing comment.
+<code>.github/release.yml</code> gives GitHub's own generated notes the same sections.</p>
+<p>Numbers are quoted verbatim, with their PR, only from a PR's <code>Benchmark ...</code>,
+<code>Correctness Evidence</code> or top-level <code>## Measurement ...</code> / <code>## Measured ...</code>
+section; nothing is added up across PRs. A benchmark
+measures similarity to the source, not correctness (ADR 0019), and the notes
+say so.</p>
+<p>After validating the workflow, configure tag protection and the <code>release</code>
+environment approval policy in GitHub. Enable immutable releases when the
+draft-to-publish flow has been tested. A workflow change does not modify these
+repository settings.</p>
+<h2 id="resource-bundle-utils-assets">Resource bundle (<code>utils/</code>) assets<a class="headerlink" href="#resource-bundle-utils-assets" title="Permanent link">&para;</a></h2>
+<p>Runtime data is compiled into the binary (ADR 0022): the Ghidra data and the signature packs from <code>crates/fission-resources/data/</code>, the SLEIGH spec source from <code>crates/fission-sleigh/specs/</code>. <a href="https://github.com/fission-systems/Fission/tree/main/utils"><code>utils/</code></a> keeps only its manifest and the gitignored packer inputs (<code>utils/source/</code>).
+It <strong>is</strong> checked into git as of 2026-08-19. Only <code>utils/source/</code> (the inputs the
+packed artifacts are built from) stays ignored. Packing the databases into <code>.fpk</code>
+brought the tree down to a size git can carry, which removed the <code>assets-v*</code> bundle
+and the class of failure it caused: <code>assets-v3</code> shipped 1,048 of 3,468 files while
+its inventory claimed all 3,468, and CI ran against that truncated tree for four days
+without anyone being able to see it.</p>
+<table>
+<thead>
+<tr>
+<th>Asset</th>
+<th>How it is published</th>
+<th>Who uses it</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>Compiled into <code>fission_cli</code></strong></td>
+<td><code>crates/fission-resources/data/</code> (Ghidra data, patterns, typeinfo, ordinals, DIE) and the SLEIGH spec source, each with checked digests; platform archives hold only the binary and its licence files (ADR 0022)</td>
+<td>Every channel; no <code>share/fission</code>, no separate resource bundle</td>
+</tr>
+<tr>
+<td><strong>The <code>utils/</code> tree itself</strong></td>
+<td>Committed; changed like any other source</td>
+<td>CI — <a href="https://github.com/fission-systems/Fission/tree/main/.github/actions/setup-utils"><code>.github/actions/setup-utils</code></a> verifies the checkout rather than downloading anything</td>
+</tr>
+</tbody>
+</table>
+<p>Rules:</p>
+<ol>
+<li>Every candidate archive must run alone: <code>cd.yml</code> copies its binary into an empty directory with a fresh HOME and requires the same <code>decomp</code> output as a run from the checkout, and that a copy with one embedded file removed is refused (<a href="https://github.com/fission-systems/Fission/blob/main/scripts/release/smoke_single_binary.sh"><code>smoke_single_binary.sh</code></a>; <code>ci.yml</code> runs it on resource changes). The SLEIGH spec source is compiled into the binary from <code>crates/fission-sleigh/specs</code> (ADR 0022), whose build fails with fewer than 100 <code>.slaspec</code>.</li>
+<li><code>utils/</code> reaches consumers only through the clone; what a release needs is compiled in from the same tagged checkout.</li>
+<li>Regenerate packed artifacts (<code>.fpk</code>) with the scripts in <a href="https://github.com/fission-systems/Fission/tree/main/scripts"><code>scripts/</code></a> and commit them; there is no separate publish step for CI to pick them up.</li>
+<li>A release binary embeds its tag and commit, and with no bundle resolved reports the resource manifest state <code>embedded</code>. The package smokes and the publish job refuse a release whose tag and binary identity (<code>resources status --json</code>) disagree or that resolves a bundle, and the tag must equal the CLI's Cargo version before anything builds (<a href="https://github.com/fission-systems/Fission/blob/main/scripts/release/check_identity.py"><code>check_identity.py</code></a>).</li>
+<li>Every archive is smoke-tested the way a user runs it -- unpacked outside the checkout and invoked from an unrelated directory -- by <a href="https://github.com/fission-systems/Fission/blob/main/scripts/release/smoke_package.sh"><code>scripts/release/smoke_package.sh</code></a>. The v0.2.x archives put <code>utils/</code> beside the binary, a place the binary never looks, and only worked from inside a source tree; v0.3 to v0.7 shipped <code>share/fission/</code> beside it, which a copied binary lost.</li>
+</ol>
+<h2 id="related-files">Related files<a class="headerlink" href="#related-files" title="Permanent link">&para;</a></h2>
+<ul>
+<li><a href="https://github.com/fission-systems/Fission/blob/main/.github/CI_CD_GUIDE.md"><code>.github/CI_CD_GUIDE.md</code></a> — operator overview</li>
+<li><a href="https://github.com/fission-systems/Fission/blob/main/.github/workflows/prepare-release.yml"><code>.github/workflows/prepare-release.yml</code></a></li>
+<li><a href="https://github.com/fission-systems/Fission/blob/main/.github/workflows/release-tag.yml"><code>.github/workflows/release-tag.yml</code></a></li>
+<li><a href="https://github.com/fission-systems/Fission/blob/main/.github/workflows/release-e2e.yml"><code>.github/workflows/release-e2e.yml</code></a></li>
+<li><a href="https://github.com/fission-systems/Fission/blob/main/.github/workflows/cd.yml"><code>.github/workflows/cd.yml</code></a></li>
+<li><a href="https://github.com/fission-systems/Fission/blob/main/.github/workflows/freshbench-sweep.yml"><code>.github/workflows/freshbench-sweep.yml</code></a></li>
+<li><a href="https://github.com/fission-systems/Fission/blob/main/.github/workflows/output-ledger.yml"><code>.github/workflows/output-ledger.yml</code></a></li>
+<li><a href="https://github.com/fission-systems/Fission/blob/main/.github/workflows/speed.yml"><code>.github/workflows/speed.yml</code></a></li>
+<li><a href="https://github.com/fission-systems/Fission/blob/main/.github/workflows/memory-ceiling.yml"><code>.github/workflows/memory-ceiling.yml</code></a></li>
+<li><a href="https://github.com/fission-systems/Fission/blob/main/utils/MANIFEST.md"><code>utils/MANIFEST.md</code></a></li>
+</ul>
+
+
+
+
+
+
+
+
+
+
+
+
+                
+              </article>
+            </div>
+          
+          
+<script>var target=document.getElementById(location.hash.slice(1));target&&target.name&&(target.checked=target.name.startsWith("__tabbed_"))</script>
+        </div>
+        
+          <button type="button" class="md-top md-icon" data-md-component="top" hidden>
+  
+  <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M13 20h-2V8l-5.5 5.5-1.42-1.42L12 4.16l7.92 7.92-1.42 1.42L13 8z"/></svg>
+  Back to top
+</button>
+        
+      </main>
+      
+        <footer class="md-footer">
+  
+  <div class="md-footer-meta md-typeset">
+    <div class="md-footer-meta__inner md-grid">
+      <div class="md-copyright">
+  
+  
+    Made with
+    <a href="https://squidfunk.github.io/mkdocs-material/" target="_blank" rel="noopener">
+      Material for MkDocs
+    </a>
+  
+</div>
+      
+    </div>
+  </div>
+</footer>
+      
+    </div>
+    <div class="md-dialog" data-md-component="dialog">
+      <div class="md-dialog__inner md-typeset"></div>
+    </div>
+    
+    
+    
+      
+      
+      <script id="__config" type="application/json">{"annotate": null, "base": "..", "features": ["navigation.tabs", "navigation.sections", "navigation.expand", "navigation.top", "search.suggest", "search.highlight", "content.code.copy"], "search": "../assets/javascripts/workers/search.2c215733.min.js", "tags": null, "translations": {"clipboard.copied": "Copied to clipboard", "clipboard.copy": "Copy to clipboard", "search.result.more.one": "1 more on this page", "search.result.more.other": "# more on this page", "search.result.none": "No matching documents", "search.result.one": "1 matching document", "search.result.other": "# matching documents", "search.result.placeholder": "Type to start searching", "search.result.term.missing": "Missing", "select.version": "Select version"}, "version": null}</script>
+    
+    
+      <script src="../assets/javascripts/bundle.d7400e89.min.js"></script>
+      
+    
+  </body>
+</html>
